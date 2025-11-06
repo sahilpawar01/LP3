@@ -1,0 +1,33 @@
+def fibonacci_recursive(n):
+    # Base cases
+    if n == 1:
+        return 0
+    elif n == 2:
+        return 1
+    else:
+        # Recursive call: Fn = F(n-1) + F(n-2)
+        return fibonacci_recursive(n - 1) + fibonacci_recursive(n - 2)
+
+
+def fibonacci_iterative(n):
+    # For 1st Fibonacci number
+    if n == 1:
+        return 0
+    # For 2nd Fibonacci number
+    elif n == 2:
+        return 1
+    else:
+        # Start with first two Fibonacci numbers
+        a = 0
+        b = 1
+        # Loop from 3 to n to calculate next numbers
+        for i in range(3, n + 1):
+            c = a + b
+            a = b
+            b = c
+        return b
+
+n = int(input("Enter which Fibonacci number you want: "))
+
+print("Fibonacci Number (Iterative):", fibonacci_iterative(n))
+print("Fibonacci Number (Recursive):", fibonacci_recursive(n))

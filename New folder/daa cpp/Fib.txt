@@ -1,0 +1,36 @@
+#include <iostream>
+using namespace std;
+
+int fib(int n) {
+    if (n <= 1)
+        return n; // Base case
+    return fib(n - 1) + fib(n - 2); // Recursive call
+}
+
+int main() {
+    int n = 10;
+    cout << "Fibonacci number at position " << n << " is: " << fib(n);
+    return 0;
+}
+
+
+
+
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n = 10;
+    int a = 0, b = 1;
+
+    cout << "First " << n << " Fibonacci numbers: ";
+    for (int i = 1; i <= n; i++) {
+        cout << a << " ";
+        int next = a + b;
+        a = b;
+        b = next;
+    }
+
+    return 0;
+}

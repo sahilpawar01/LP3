@@ -1,0 +1,52 @@
+class Node:
+    def _init_(self, char=None, freq=None, left=None, right=None):
+        self.char = char
+        self.freq = freq
+        self.left = left
+        self.right = right
+
+class HuffmanEncoding:
+    def _init_(self, text):
+        self.text = text
+        self.codes = {}
+
+    def get_frequency(self):
+        freq = {}
+        for ch in self.text:
+            freq[ch] = freq.get(ch, 0) + 1
+        return freq
+
+    def build_tree(self, freq):
+        nodes = [Node(ch, fr) for ch, fr in freq.items()]
+        nodes.sort(key=lambda x: x.freq)
+
+        while len(nodes) > 1:
+            left = nodes.pop(0)
+            right = nodes.pop(0)
+            new_node = Node(freq=left.freq + right.freq, left=left, right=right)
+            nodes.append(new_node)
+            nodes.sort(key=lambda x: x.freq)
+
+        return nodes[0]  # root node
+
+    def generate_codes(self, node, code=""):
+        if node is None:
+            return
+        if node.char is not None:  # Leaf node
+            self.codes[node.char] = code
+        self.generate_codes(node.left, code + "0")
+        self.generate_codes(node.right, code + "1")
+
+    def encode(self):
+        freq = self.get_frequency()
+        root = self.build_tree(freq)
+        self.generate_codes(root)
+        print("Character | Huffman Code")
+        print("------------------------")
+        for ch, code in self.codes.items():
+            print(f"   {ch!r}     |    {code}")
+
+# Example
+text = input("Enter a string to encode: ")
+encoder = HuffmanEncoding(text)
+encoder.encode()
